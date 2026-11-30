@@ -1,5 +1,5 @@
 ---
-title: "Drone Field Work"
+title: "LiDAR"
 subtitle: "Week 10"
 ---
 
@@ -8,7 +8,7 @@ subtitle: "Week 10"
 #| echo: false
 #| out-width: "80%"
 #| fig-align: "center"
-knitr::include_graphics("images/drones.png")
+knitr::include_graphics("images/week10-image.png")
 ```
 
 ::: {.gray-text .center-text}
@@ -19,9 +19,9 @@ knitr::include_graphics("images/drones.png")
 
 | Session                                                                         | Materials                                             |
 |---------------------------------------------------------------------------------|-------------------------------------------------------|
-| {{< fa person-chalkboard title="A person motioning at a chalkboard" >}} Lecture | Drone Field Work at NCOS                |
-| {{< fa laptop-code title="A laptop with on-screen code" >}} Lab                 | Geospatial Data Hackathon!    |
-| {{< fa comments title="two speech bubbles" >}} Discussion               | [Drone Lab Activity](resources/NCOS_ProcessingReport.pdf) |
+| {{< fa laptop-code title="A laptop with on-screen code" >}} Tuesday Lab                 | [LiDAR Lab](labs/week10.qmd)   |
+| {{< fa laptop-code title="A laptop with on-screen code" >}} Thursday Lab                 | Geospatial Data Hackathon!    |
+| {{< fa comments title="two speech bubbles" >}} Discussion               | [Spatial Interpolation]() |
 
 ## {{< fa pencil title="pencil" >}} Assignment Reminders {#assignment-reminders}
 
@@ -36,6 +36,4 @@ All assignments are **due at 11:59 PM** on the date listed.
 
 
 ## {{< fa clipboard-list title="a clipboard with a To Do list" >}} Additional Resources
-- [Structure From Motion Processing](resources/Structure-From-Motion-Processing.pdf)
-- [Process RedEdge Panchromatic Images with MetaShape](resources/WingtraKnowledgeBase_Process_Panchromatic.pdf)
 - [Geospatial Data Resources](https://docs.google.com/document/d/1SIYV1tHMfcQWbQknl06QaAohQdRbeKjbCSoYx_ejdjo/edit?tab=t.0)
