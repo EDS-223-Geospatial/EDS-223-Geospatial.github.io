@@ -36,7 +36,7 @@ To estimate tree height from Lidar data, we will create a canopy height model (C
 
 :::{.callout-note icon=true}
 # Getting started
-To get started, fork and clone [this repository](https://github.com/EDS-223-Geospatial/eds223-week10){target="_blank"} to access all necessary data.
+To get started, download the data [here](https://drive.google.com/drive/folders/1jZaeRjvVVuYoQQcR_wVHMIShNPSd0PCN?usp=sharing){target="_blank"}. 
 :::
 
 ## 1. Data

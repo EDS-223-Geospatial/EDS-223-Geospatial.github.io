@@ -20,6 +20,7 @@ knitr::include_graphics("images/week10-image.png")
 | Session                                                                         | Materials                                             |
 |---------------------------------------------------------------------------------|-------------------------------------------------------|
 | {{< fa laptop-code title="A laptop with on-screen code" >}} Tuesday Lab                 | [LiDAR Lab](labs/week10.qmd)   |
+| {{< fa download title="download" >}} Lab materials to download                  | [LiDAR Lab](https://github.com/EDS-223-Geospatial/Weekly-Labs/blob/main/week10/week10.qmd){target="_blank"} |
 | {{< fa laptop-code title="A laptop with on-screen code" >}} Thursday Lab                 | Geospatial Data Hackathon!    |
 | {{< fa comments title="two speech bubbles" >}} Discussion               | [Spatial Interpolation]() |
 
