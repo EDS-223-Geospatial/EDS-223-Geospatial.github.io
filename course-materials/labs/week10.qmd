@@ -113,14 +113,32 @@ Create the canopy height model (CHM) or the height of all objects by finding the
 
 ```{r compute-chm}
 chm <- dsm - dtm
+
+summary(chm)
 ```
+
+
+We can see that our canhopy height model has some negative values. A negative value here would mean the top of the canopy level came out lower than the ground, which doesn't make sense for vegetation height. Let's reclassify to have any negative pixels be NA. 
+```{r}
+# reclassify negative values as NA
+rcl <- matrix(c(-Inf, 0, NA), ncol = 3, byrow = TRUE)
+
+chm <- classify(chm, rcl = rcl)
+
+summary(chm)
+```
+
 
 ```{r}
 #| warning: false
 #| message: false
 #| code-fold: true
 tm_shape(chm) +
-  tm_raster(col.legend = tm_legend("Canopy height (m)"))
+  tm_raster(
+    col.scale = tm_scale_continuous(values = "greens"),
+    col.legend = tm_legend("Canopy height (m)")
+  ) +
+  tm_title("Canopy Height Model")
 ```
 
 ## 3. Load vegetation plot geometries
@@ -158,7 +176,8 @@ Now let's see where these plots fall relative to the canopy height model:
 #| message: false
 #| code-fold: true
 tm_shape(chm) +
-  tm_raster(col.legend = tm_legend("Canopy height (m)")) +
+  tm_raster(col.legend = tm_legend("Canopy height (m)"),
+  col.scale = tm_scale_continuous(values = "greens")) +
   tm_shape(plot_centroids) +
   tm_polygons(fill_alpha = 0, col = "black")
 ```
@@ -191,7 +210,7 @@ veg_surveys <- veg_surveys_raw %>%
 Now find the maximum tree height in each plot as determined by the CHM:
 
 ```{r extract-height}
-extract_chm_height <- terra::extract(chm, plot_centroids, fun = max) %>%
+extract_chm_height <- terra::extract(chm, plot_centroids, fun = max, na.rm = TRUE) %>%
   rename(chm_height = SJER2013_DSM) %>%
   select(chm_height)
 ```
@@ -241,12 +260,13 @@ plot_centroids <- plot_centroids %>%
   mutate(residual = chm_height - survey_height)
 
 tm_shape(chm) +
-  tm_raster(col.legend = tm_legend("Canopy height (m)")) +
+  tm_raster(col.legend = tm_legend("Canopy height (m)"),
+  col.scale = tm_scale_continuous(values = "Greens")) +
   tm_shape(plot_centroids) +
   tm_dots(
     fill = "residual",
     fill.scale = tm_scale_continuous(
-      values = "RdBu",
+      values = "RdYlBu",
       midpoint = 0
     ),
     fill.legend = tm_legend("Lidar – survey (m)"),
