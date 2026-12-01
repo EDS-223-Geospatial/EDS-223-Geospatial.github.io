@@ -149,11 +149,7 @@ if(st_crs(plot_centroids) == st_crs(chm)) {
 }
 ```
 
-Let's look at the first few rows to understand what attributes are associated with each plot:
 
-```{r}
-head(plot_centroids)
-```
 
 Now let's see where these plots fall relative to the canopy height model:
 
@@ -213,7 +209,7 @@ Let's compare the estimates between the two methods: Lidar and on-the-ground sur
 
 - To make the comparison, we'll add a 1:1 line
   - If all the points fall along this line it means that both methods give the same answer
-- Let's also add a regression line with confidence intervals to compare how the overall fit between methods compares to the 1:1 line
+
 
 ```{r}
 #| warning: false
@@ -222,7 +218,6 @@ Let's compare the estimates between the two methods: Lidar and on-the-ground sur
 ggplot(plot_centroids, aes(y=chm_height, x= survey_height)) +
   geom_abline(slope=1, intercept=0, alpha=.5, lty=2) + #plotting our "1:1" line
   geom_point() +
-  geom_smooth(method = lm) + # add regression line and confidence interval
   ggtitle("Validating Lidar measurements") +
   xlab("Maximum Measured Height (m)") +
   ylab("Maximum Lidar Height (m)")
